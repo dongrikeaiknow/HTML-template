@@ -1,7 +1,7 @@
 # 可爱风可视化 · 日志反馈版使用说明
 
-> 版本 v1.6 ｜ 2026-12-23
-> 一句话：十二份样张的 Q 版角色和猫插画全部移除，只留文字、色块与几何装饰；内容与数据还是同一份考研周报，顶栏反馈、右下角页面档案、改版日志和指纹定位照旧好用。
+> 版本 v1.7 ｜ 2026-12-23
+> 一句话：反馈现在会投递到每个页面所在的专属仓库 Issues（HTML-template / bilibili-dongrikeai / Minecraft / Winter-Star-Atlas）；所有仓库页面都接上了顶栏反馈与右下角页面档案，根入口的本地跳转也修好了。
 
 ---
 
@@ -14,11 +14,18 @@
 | 以后给新页面也接上日志和反馈 | `kit/cute-page-kit.js`，接入方法见本文第五节 |
 
 原始文件 `D:\HuaweiMoveData\Users\14485\Desktop\可爱风可视化-全样本册.html` **一个字节都没动**。
-本文件夹里的「全样本册」是另存的新版本：十二份样张在 v1.4 换成了各自的版式，v1.5 删掉寄语卡的第二只角色，v1.6 把首屏主角色和 E 的 ASCII 颜文字猫也去掉了，现在页面里不再有任何角色插画；F 仍是默认浅色的「晴日汽水」；文字内容、图表数据与原来一致；13 个页面都挂了日志反馈工具包。
+本文件夹里的「全样本册」是另存的新版本：十二份样张在 v1.4 换成了各自的版式，v1.5 删掉寄语卡的第二只角色，v1.6 把首屏主角色和 E 的 ASCII 颜文字猫也去掉了，现在页面里不再有任何角色插画；F 仍是默认浅色的「晴日汽水」；文字内容、图表数据与原来一致。**全仓库 17 个页面**（本画廊 13 个 + 云上观测站 2 个 + Minecraft 1 个 + 冬日星图 1 个）都已挂上日志反馈工具包。
 
 ---
 
-## 二、v1.6 改了什么
+## 二、v1.7 改了什么
+
+1. **反馈改投到各自的专属仓库**：13 个画廊页面 → `dongrikeaiknow/HTML-template` 的 Issues；云上观测站 → `dongrikeaiknow/bilibili-dongrikeai`；Minecraft → `dongrikeaiknow/Minecraft`；冬日星图 → `dongrikeaiknow/Winter-Star-Atlas`。每个页面的 `feedback.repo` 与 `file.repo` 都已登记，反馈正文照旧带文件名、路径、页面 ID、版本与两种 SHA-256。
+2. **全仓库 17 个页面接入工具包 v1.3.0**：除画廊外，云上观测站（模板与构建产物）、Minecraft、冬日星图都补上了顶栏「反馈」与右下角「页面档案」。普通独立页面不再被写成“主干样张”；Minecraft 没有主题按钮，反馈按钮挂在「数据自检」左侧；云上观测站与冬日星图分别挂到各自的 `#themeToggle` / `#themeBtn` 旁，移动端入口进各自菜单。
+3. **根入口跳转修复**：`HTML-template/index.html` 现在直接跳到 `./cute-visual-gallery/index.html`。用浏览器打开 `cute-visual-gallery/` 文件夹 URL 时显示目录清单是 `file://` 的正常行为，不是页面坏了——双击 `index.html` 或从根目录的 `index.html` 进即可。
+4. **构建与版本同步**：云上观测站升到 1.1.0 并重新运行了它的构建脚本（模板、成品与 `package.json` 一致）；冬日星图升到 2.4.2；工具包升到 1.3.0 并补了独立页面口径的单元测试。
+
+### v1.6 改了什么（历史）
 
 1. **全部角色插画都去掉了**：首屏主角色、寄语卡右下角第二只角色，以及 E 小票票尾的 ASCII 颜文字猫全部移除；十二个页面不再有 Q 版角色或猫咪插画，C 的“果冻布丁猫”也只保留果冻质感本身。
 2. **空间与说明同步**：寄语卡原来留给角色的底部空白、首屏角色所占的空间已经收掉；画廊六张主干卡片里关于“云朵猫 / 手账猫 / 果冻布丁猫 / 像素猫 / 月亮猫”的说明也一并删除，避免说页面里还有角色。
@@ -128,9 +135,17 @@ Issue 标题固定为：
 | 登记的仓库是分享库 `dongrikeaiknow/dongrikeaiknow.github.io` | **`dongrikeaiknow/issues`**（分享库不收 Issue） |
 | 登记格式不对 | **`dongrikeaiknow/issues`**（兜底） |
 
-**当前状态**：这一版里所有页面的 `file.repo` / `feedback.repo` 都是空的，所以**全部反馈都会到 `https://github.com/dongrikeaiknow/issues`**，并带着上面那套完整的文件指纹与位置信息。
+**当前状态（v1.7）**：
 
-**重要说明**：组件不会在运行时联网「探测」某个文件有没有专属仓库；它只认页面元数据里登记的信息。以后某个页面单独放进了某个有 Issues 的仓库，只需要在它的 `meta` 里把 `file.repo` 填成 `用户名/仓库名`（连同 `file.path`、`file.commit` 一起填更好），反馈就会自动改去那个仓库。如果页面发布在分享库里，就保持 `file.repo` 为空，或显式写 `feedback.repo` 指向统一反馈库。
+| 页面 | 反馈去向 |
+|---|---|
+| 全样本册 + 12 个单页（本仓库） | `dongrikeaiknow/HTML-template` 的 Issues |
+| 云上观测站（模板与 `web/index.html`） | `dongrikeaiknow/bilibili-dongrikeai` 的 Issues |
+| Minecraft 世界图谱 | `dongrikeaiknow/Minecraft` 的 Issues |
+| 冬日星图 | `dongrikeaiknow/Winter-Star-Atlas` 的 Issues |
+| 未登记的新页面 / 分享库 `dongrikeaiknow/dongrikeaiknow.github.io` 里的页面 | 兜底到 `dongrikeaiknow/issues` 的统一反馈库 |
+
+**重要说明**：组件不会在运行时联网「探测」某个文件有没有专属仓库；它只认页面元数据里登记的信息。以后某个页面搬到了另一个仓库，只需要在它的 `meta` 里把 `file.repo` / `feedback.repo` 改成新的 `用户名/仓库名`（连同 `file.path`、`file.commit` 一起更新更好），反馈就会自动改投。如果页面发布在分享库里，就把 `feedback.repo` 指向统一反馈库（页面运行时无法向没有 Issues 的分享库发帖）。
 
 ### 4. 一个已知的小边界
 
@@ -149,7 +164,7 @@ GitHub 对超长 URL 不友好。反馈正文很长（预填 URL 超过 7000 字
      <script id="cpk-meta" type="application/json">
      {
        "schema": 1,
-        "version": "1.6",
+        "version": "1.7",
        "updated": "2026-12-23",
        "kind": "stem",
        "pageId": "cute:sample:你的页面id",
@@ -161,7 +176,7 @@ GitHub 对超长 URL 不友好。反馈正文很长（预填 URL 超过 7000 字
        "packages": [],
        "sections": ["一", "二", "三", "四"],
         "changelog": [
-         { "version": "1.6", "date": "2026-12-23", "title": "去掉全部角色插画", "items": ["删掉首屏主角色与 E 的 ASCII 颜文字猫；页面不再有角色插画"] },
+         { "version": "1.7", "date": "2026-12-23", "title": "反馈改送到本仓库 Issues", "items": ["登记本页所属仓库；反馈正文带文件名、路径、页面 ID、版本与 SHA-256"] },
          { "version": "1.5", "date": "2026-12-23", "title": "精简角色：每页只留首屏主角", "items": ["去掉末尾寄语卡右下角的第二只角色"] },
          { "version": "1.4", "date": "2026-12-23", "title": "全册重设计：版式、角色与场景各自长出来", "items": ["十二页按各自的主干与场景重新排版；内容与数据保真"] },
          { "version": "1.3", "date": "2026-12-23", "title": "全册升到 v1.3：F 换成晴日汽水", "items": ["F 主干换成晴日汽水；本页内容未改"] },
@@ -173,13 +188,13 @@ GitHub 对超长 URL 不友好。反馈正文很长（预填 URL 超过 7000 字
          "name": "你的文件名.html",
          "sha256": "（原文件 SHA-256，可留空）",
          "location": "放在哪本册子 / 哪个位置",
-         "repo": null,
+         "repo": "用户名/仓库名",
          "path": "",
          "commit": null
        },
        "page": { "sha256": "（正文片段 SHA-256，可留空）" },
        "feedback": {
-         "repo": null,
+         "repo": "用户名/仓库名",
          "fallbackRepo": "dongrikeaiknow/issues",
          "shareRepos": ["dongrikeaiknow/dongrikeaiknow.github.io"]
        }
@@ -196,12 +211,12 @@ GitHub 对超长 URL 不友好。反馈正文很长（预填 URL 超过 7000 字
 
 几个字段的讲究：
 
-- 页面必须有 `#themeBtn`（主题切换按钮）；工具包会在它左边插入桌面端反馈按钮，并在 `#mobileMenu`（或全样本册的 `#navLinks`）末尾插入手机端反馈按钮。没有这些导航元素时，页面档案与日志仍可用，只是顶栏反馈按钮不会出现。
+- 工具包会在 `#themeBtn` / `#themeToggle`（或显式标了 `data-cpk-nav-anchor` 的元素）左边插入桌面端反馈按钮，并在 `#mobileMenu`（或全样本册的 `#navLinks`）末尾插入手机端反馈按钮；全样本册外壳在桌面端会隐藏移动端按钮、手机端会隐藏桌面端按钮。没有任何可用锚点时，页面档案与日志仍可用，只是顶栏反馈按钮不会出现。
 - `pageId` 每一页唯一，推荐格式 `cute:页面类型:页面名`（例如 `cute:sample:P3-sweet-menu`）。同一页以后更新版本不要换 `pageId`，这样旧草稿、本页反馈筛选都还能对上。
 - `summary` 是页面名片的正文；缺了会显示「这一页还没有写页面名片。」`sections` 用于「反馈位置」下拉框，写这一页真实的小节名（可以是字符串数组，也可以是 `{ id, name }` 对象数组）。
 - `changelog` 每个条目：`version`、`date`（YYYY-MM-DD，可空）、`title`（这一版叫什么）、`items`（字符串数组，一条改动一句话）。工具包按给定顺序显示（最新在前）。
 - `file.name` 与 `file.sha256` 是「文件身份」，用于把反馈和你的原始文件对上；`page.sha256` 是「页面片段身份」，可区分同名文件的不同内容。两个都填上，反馈定位最准。
-- `kind` 可选 `stem`（主干样张）、`package`（衍生包样张）、`collection`（全样本册这类集合外壳）。
+- `kind` 可选 `stem`（主干样张）、`package`（衍生包样张）、`collection`（全样本册这类集合外壳）、`page`（独立页面，如云上观测站 / Minecraft / 冬日星图）。
 - `file.repo`（即 `用户名/仓库名`）只填**有 Issues 的专属仓库**；分享库 `dongrikeaiknow/dongrikeaiknow.github.io` 会被路由自动导回 `dongrikeaiknow/issues`，不用特意填。
 - 样式会自己读宿主页面的 CSS 变量（`--card` / `--paper` / `--panel` / `--text` / `--line` / `--pink` 等），也会按页面标记 `html[data-cpk-stem]`（进页面时由工具包从 `meta.stem` 写入）适配 A–F 的圆角与描边性格；工具包本身不写 `data-theme` / `prefers-color-scheme`，所以不会再和宿主的深色主题打架。
 
@@ -211,7 +226,7 @@ GitHub 对超长 URL 不友好。反馈正文很长（预填 URL 超过 7000 字
 
 ```
 cute-visual-gallery/
-├── index.html            ← 主交付：完整册子（约 2.21 MB / 2,322,011 字节，ECharts 等 CDN 需联网）
+├── index.html            ← 主交付：完整册子（约 2.22 MB / 2,324,454 字节，ECharts 等 CDN 需联网）
 ├── pages/
 │   ├── A-soft-cream.html       ├── B-washi-journal.html    ├── C-jelly-candy.html
 │   ├── D-pixel-pet.html        ├── E-cute-receipt.html     ├── F-sunny-soda.html
@@ -227,7 +242,7 @@ cute-visual-gallery/
 
 ## 七、这一版验过什么、没验过什么
 
-**已通过（337/337 项自动检查）**：
+**已通过（v1.6 的 337/337 项页面检查保持通过；v1.7 另做 454/454 项全仓库接入检查）**：
 
 - 原文件字节级未修改，SHA-256 仍为 `b8b2b8bf00e54324568744923f74aa068f6e98de3233653812c2a27c6ea981c0`；
 - 13 个页面（12 单页 + 全样本册）都只有一份元数据、一份工具包，工具包完整内联；工具包源码内不含 `</script>`、不再出现 `data-theme` / `prefers-color-scheme`；
@@ -240,9 +255,10 @@ cute-visual-gallery/
 - 全样本册卡片预览里隐藏内嵌页的重复「页面档案」悬浮按钮，放大全屏时仍显示内嵌页自己的按钮；
 - 所有 `#` 锚点都有对应目标，核心 HTML 标签开闭配平（含 dl/dt/dd），无外链图片；
 - 包括全部内联脚本在内共 39 段 JS 通过 V8 语法解析（0 错误）；
-- 工具包单测全部通过：反馈去向路由 9 例、反馈定位字段 20+ 项、标题 2 例、URL 3 例、超长降级 2 例、本页反馈筛选 4 例、复制引用 9 项、时间格式 1 例。
+- 工具包单测全部通过：反馈去向路由 9 例、反馈定位字段 20+ 项、独立页面口径 5 项、标题 2 例、URL 3 例、超长降级 2 例、本页反馈筛选 4 例、复制引用 9 项、时间格式 1 例。
+- **v1.7 全仓库接入检查 454/454 通过**：全仓库 18 个 HTML 中 17 个已接入工具包（剩下的 1 个是 699 字节的根跳转页）；17 个页面的 meta 可解析、每页仅一份 meta 与一份与源码一致的工具包；版本、页面 ID、`file.path`、`feedback.repo` / `file.repo` 与各自仓库一致；Node 运行时 `resolveTarget` 对 17 页全部走「专属仓库」分支；两种 SHA-256 与当前核心内容一致；云上观测站模板 + `styles.css` + `app.js` 重新合成后与 `web/index.html` 逐字节一致；48 段内联脚本 V8 编译 0 错误；所有挂载锚点（画廊 13 页、云上观测站 2 文件、Minecraft 的 `data-cpk-nav-anchor`、冬日的 `#themeBtn` / `#mobileMenu`）齐全。
 
-**没做**：这台环境里浏览器自动化仍然不可用（Edge headless 启动就退出、本机浏览器桥也没起来），所以**v1.6 还没有在真实浏览器里做视觉/交互验收**。静态检查不能替代肉眼，建议你双击主文件，重点逐张确认页面里已经没有任何角色或猫咪插画、首屏数字卡和寄语卡周围没有留下突兀空位，再试两张图的 tooltip 与 🌓 深色切换，顺手点顶栏「反馈」与右下角「页面档案」。点「去 GitHub 提交」时确认新窗口能带出预填内容，但**先别真的点 Create**。哪里显示不对或点不动，把截图/现象告诉我，我来修。
+**没做**：这台环境里浏览器自动化仍然不可用（Edge headless 启动就退出、本机浏览器桥也没起来），所以 v1.6 的视觉验收与 v1.7 的真实点击都还没有做。静态检查不能替代肉眼，建议你：① 打开 `HTML-template/index.html`，确认自动跳进画廊而不是目录清单；② 在画廊、云上观测站、Minecraft、冬日星图里各点一次顶栏「反馈」，确认弹窗打开，并看「反馈去向」是否是页面所在仓库；点「去 GitHub 提交」后确认新窗口 URL 是 `https://github.com/dongrikeaiknow/<对应仓库>/issues/new?...` 且标题正文已预填（**先别真的点 Create**）；③ 回到画廊确认没有角色插画残留。哪里显示不对或点不动，把截图/现象告诉我，我来修。
 
 ---
 

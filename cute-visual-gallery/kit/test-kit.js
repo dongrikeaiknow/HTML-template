@@ -163,7 +163,25 @@ const galleryCite = kit.buildCiteText({
 assert.ok(galleryCite.includes('风格：全样本册（外壳）'));
 assert.ok(galleryCite.includes('页面 ID：cute:gallery:full-book'));
 
+/* 5.7 独立页面（非 A–F 样张）的口径 ------------------------------------ */
+const standaloneMeta = {
+  ...meta,
+  kind: 'page',
+  pageId: 'Minecraft:index.html',
+  title: '世界图谱 · Minecraft World Atlas',
+  stem: 'A',
+  stemName: '奶油云朵',
+  packages: [],
+  file: { ...meta.file, repo: 'dongrikeaiknow/Minecraft', path: 'index.html' }
+};
+const standaloneBody = kit.composeIssue(standaloneMeta, kit.resolveTarget(standaloneMeta), input, when);
+assert.ok(standaloneBody.includes('- 页面类型：独立页面 · 风格：奶油云朵'));
+assert.ok(!standaloneBody.includes('- 主干 / 包：'), '独立页面不应写成主干样张');
+assert.ok(standaloneBody.includes('- 反馈去向：`dongrikeaiknow/Minecraft`'));
+assert.ok(standaloneBody.includes('- 去向规则：文件已登记专属仓库，反馈投到该仓库的 Issues'));
+assert.ok(kit.buildCiteText(standaloneMeta).includes('风格：独立页面 · 奶油云朵'));
+
 /* 6. 时间格式 ------------------------------------------------------------ */
 assert.match(kit.formatWhen(when), /^2026-12-23 20:05（UTC[+-]\d{2}:\d{2}）$/);
 
-console.log('全部通过：路由 9 例、反馈定位信息 20+ 项、标题 2 例、URL 3 例、超长降级 2 例、本页反馈筛选 4 例、复制引用 9 项、时间格式 1 例。');
+console.log('全部通过：路由 9 例、反馈定位信息 20+ 项、独立页面口径 5 项、标题 2 例、URL 3 例、超长降级 2 例、本页反馈筛选 4 例、复制引用 9 项、时间格式 1 例。');

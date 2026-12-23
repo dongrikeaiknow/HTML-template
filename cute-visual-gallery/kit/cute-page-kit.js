@@ -1,6 +1,6 @@
 /*!
  * 可爱风页面 · 页面档案工具包 (cute-page-kit)
- * 版本：1.2.0 ｜ 2026-12-23
+ * 版本：1.3.0 ｜ 2026-12-23
  *
  * 一个纯前端、零依赖、零密钥的小组件：给任意单文件 HTML 加两样东西：
  *   1) 顶栏的「反馈」按钮：直接打开反馈表单（自动整理定位信息 → 优先打开「本文件所属仓库」
@@ -103,7 +103,10 @@
     lines.push('- 页面 ID：`' + (meta.pageId || '（未填写）') + '`');
     lines.push('- 版本：v' + (meta.version || '1.0') + (meta.updated ? '（' + meta.updated + ' 更新）' : ''));
     if (meta.kind === 'collection') lines.push('- 页面类型：全样本册外壳（内含 12 个样张）');
-    else lines.push('- 主干 / 包：' + (meta.stemName || '未标注') + ' / ' + pk);
+    else if (meta.kind === 'page') {
+      lines.push('- 页面类型：独立页面 · 风格：' + (meta.stemName || '未标注') +
+        (Array.isArray(meta.packages) && meta.packages.length ? ' / 包：' + pk : ''));
+    } else lines.push('- 主干 / 包：' + (meta.stemName || '未标注') + ' / ' + pk);
     lines.push('- 所属仓库：' + (f.repo ? '`' + f.repo + '`' : '未登记'));
     if (f.path) lines.push('- 文件在仓库中的位置：`' + f.path + '`');
     if (f.commit) lines.push('- Commit SHA：`' + f.commit + '`');
@@ -140,7 +143,9 @@
     var pk = Array.isArray(meta.packages) && meta.packages.length ? meta.packages.join('、') : '不加包';
     var style = meta.kind === 'collection'
       ? (meta.stemName || '全样本册')
-      : '主干：' + (meta.stemName || '未标注') + ' / ' + pk;
+      : meta.kind === 'page'
+        ? '独立页面 · ' + (meta.stemName || '未标注')
+        : '主干：' + (meta.stemName || '未标注') + ' / ' + pk;
     var lines = [];
     lines.push('《' + (meta.title || '未命名页面') + '》');
     lines.push('风格：' + style);
@@ -226,9 +231,9 @@
   var CSS = [
     /* 顶栏「反馈」按钮：宿主导航里的新成员，样式与颜色全部跟着宿主主题变量走 */
     '.cpk-nav-feedback,.cpk-nav-feedback-mobile{',
-    '  --cpk-nv-accent:var(--pink,var(--coral,var(--strawberry,var(--berry,var(--ribbon,var(--petal,var(--water,var(--n1,var(--stamp,var(--c4,#FF9CB8))))))))));',
+    '  --cpk-nv-accent:var(--accent,var(--pink,var(--coral,var(--strawberry,var(--berry,var(--ribbon,var(--petal,var(--water,var(--n1,var(--stamp,var(--c4,#FF9CB8)))))))))));',
     '  --cpk-nv-card:var(--card,var(--paper,var(--panel,#FFFFFF)));',
-    '  --cpk-nv-line:var(--line,var(--dot,rgba(120,100,110,.24)));',
+    '  --cpk-nv-line:var(--line,var(--border,var(--dot,rgba(120,100,110,.24))));',
     '  --cpk-nv-text:var(--text,var(--ink,#4B3F47));',
     '  --cpk-nv-soft:var(--cpk-nv-card);',
     '  --cpk-nv-hi:var(--cpk-nv-card);',
@@ -265,9 +270,9 @@
     '  --cpk-card:var(--card,var(--paper,var(--panel,#FFFFFF)));',
     '  --cpk-base:var(--bg-1,var(--bg,var(--desk,var(--paper,#FFFFFF))));',
     '  --cpk-text:var(--text,var(--ink,#4B3F47));',
-    '  --cpk-muted:var(--text-2,var(--ink-2,#8B7F8A));',
-    '  --cpk-line:var(--line,var(--dot,rgba(120,100,110,.24)));',
-    '  --cpk-accent:var(--pink,var(--berry,var(--ribbon,var(--petal,var(--water,var(--coral,var(--strawberry,var(--stamp,var(--c1,#FF9CB8))))))))));',
+    '  --cpk-muted:var(--text-2,var(--text2,var(--muted,var(--ink-2,#8B7F8A))));',
+    '  --cpk-line:var(--line,var(--border,var(--dot,rgba(120,100,110,.24))));',
+    '  --cpk-accent:var(--accent,var(--pink,var(--berry,var(--ribbon,var(--petal,var(--water,var(--coral,var(--strawberry,var(--stamp,var(--c1,#FF9CB8)))))))))));',
     '  --cpk-r:30px;',
     '  --cpk-r-s:16px;',
     '  --cpk-line-strong:var(--cpk-line);',
@@ -580,6 +585,9 @@
     var subParts = [];
     if (META.kind === 'collection') {
       subParts.push(META.stemName || '全样本册');
+    } else if (META.kind === 'page') {
+      subParts.push('独立页面 · 风格：' + (META.stemName || '未标注'));
+      if (Array.isArray(META.packages) && META.packages.length) subParts.push('叠加：' + META.packages.join('、'));
     } else {
       subParts.push('主干：' + (META.stemName || '未标注'));
       if (Array.isArray(META.packages) && META.packages.length) subParts.push('叠加：' + META.packages.join('、'));
@@ -634,6 +642,11 @@
       var tags = [];
       if (META.kind === 'collection') {
         tags = ['全样本册外壳', '六套主干 × 六个衍生包', '12 个可交互样张'];
+      } else if (META.kind === 'page') {
+        tags = ['独立页面', '风格 · ' + (META.stemName || '未标注')];
+        if (Array.isArray(META.packages) && META.packages.length) {
+          META.packages.forEach(function (pkName) { tags.push('衍生包 · ' + pkName); });
+        }
       } else {
         tags.push('主干 · ' + (META.stemName || '未标注'));
         if (Array.isArray(META.packages) && META.packages.length) {
@@ -959,6 +972,20 @@
     }
     /* ---- 顶栏「反馈」按钮（桌面在主题按钮左侧，移动端在 ☰ 菜单里） ---- */
     function closeMobileMenu() {
+      var toggles = ['mobileMenuBtn', 'menuBtn', 'burger'];
+      toggles.forEach(function (id) {
+        var t = document.getElementById(id);
+        if (!t) return;
+        if (t.getAttribute('aria-expanded') === 'true') {
+          try { t.click(); } catch (err) {}
+        }
+        t.setAttribute('aria-expanded', 'false');
+        if (id === 'burger' && /^[☰✕]$/.test(t.textContent.trim())) t.textContent = '☰';
+      });
+      var winterMenu = document.getElementById('mobileMenu');
+      if (winterMenu && winterMenu.classList.contains('md:hidden')) {
+        winterMenu.classList.add('hidden');
+      }
       var menu = document.getElementById('mobileMenu') || document.getElementById('navLinks');
       if (!menu || !menu.classList.contains('open')) return;
       menu.classList.remove('open');
@@ -989,13 +1016,19 @@
       return btn;
     }
     function mountNavButtons() {
-      var themeBtn = document.getElementById('themeBtn');
-      if (themeBtn && themeBtn.parentNode) {
-        themeBtn.parentNode.insertBefore(makeNavButton(false), themeBtn);
+      var explicit = document.querySelector('[data-cpk-nav-anchor]');
+      var themeBtn = document.getElementById('themeBtn') || document.getElementById('themeToggle');
+      var anchor = explicit || themeBtn;
+      if (anchor && anchor.parentNode) {
+        anchor.parentNode.insertBefore(makeNavButton(false), anchor);
       }
-      var menu = document.getElementById('navLinks') || document.getElementById('mobileMenu');
+      var menu = document.getElementById('mobileMenu') || document.getElementById('navLinks');
       if (menu) {
-        var host = menu.id === 'navLinks' ? menu : (menu.firstElementChild || menu);
+        var host = menu;
+        if (menu.id === 'mobileMenu' && menu.firstElementChild &&
+            /^(DIV|SECTION|UL|NAV)$/.test(menu.firstElementChild.tagName)) {
+          host = menu.firstElementChild;
+        }
         host.appendChild(makeNavButton(true));
       }
     }
@@ -1041,7 +1074,7 @@
 
     /* 暴露一点运行时信息，便于未来扩展 / 调试（不涉及任何自动发送） */
     window.CutePageKit = {
-      version: '1.2.0',
+      version: '1.3.0',
       meta: META,
       target: target,
       open: openDialog,
