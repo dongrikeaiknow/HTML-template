@@ -4,6 +4,7 @@
 
 - 主页面：[cute-visual-gallery/index.html](cute-visual-gallery/index.html)
 - 使用说明：[cute-visual-gallery/README.md](cute-visual-gallery/README.md)
+- 风格模板：提示词原文 [cute-visual-gallery/STYLE-GUIDE-v3.2.md](cute-visual-gallery/STYLE-GUIDE-v3.2.md) ｜ 调参地图 [cute-visual-gallery/TEMPLATE-GUIDE.md](cute-visual-gallery/TEMPLATE-GUIDE.md)
 - 十二个单页（从样张 A 开始，也可在画廊里切换）：[cute-visual-gallery/pages/A-soft-cream.html](cute-visual-gallery/pages/A-soft-cream.html)
 
 > 如果是本地打开：请直接双击 `cute-visual-gallery/index.html`，或打开根目录的 `index.html`（会跳转到前一个文件）。直接打开文件夹 `cute-visual-gallery/` 时，浏览器的 `file://` 模式只会显示目录清单，不会自动加载页面。
