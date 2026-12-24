@@ -2,7 +2,8 @@
 
 ## 可爱风可视化 · 日志反馈版
 
-- **完整提示词（可直接整段复制）：[PROMPT.md](PROMPT.md)** — v4.0 合并版：把风格系统、放松后的自由度、内容与数据可读性、页面档案 / 改版日志 / 反馈合成了一篇。
+- **完整提示词（可直接整段复制）：[PROMPT.md](PROMPT.md)** — v4.1 合并版：核心只负责把页面做好；单 HTML 是默认交付而非铁律；日志 / 反馈是发布版才加的模块。
+- **发布版增强模块：[PUBLISH-MODULE.md](PUBLISH-MODULE.md)** — 什么时候加日志与反馈、v1.0 怎么写、`cpk-meta` 字段、反馈路由与档案四块；草稿可只留接入位，发布版 v1.0 就带齐。
 - 主页面：[cute-visual-gallery/index.html](cute-visual-gallery/index.html)
 - 使用说明：[cute-visual-gallery/README.md](cute-visual-gallery/README.md)
 - 风格模板：提示词原文底稿 [cute-visual-gallery/STYLE-GUIDE-v3.2.md](cute-visual-gallery/STYLE-GUIDE-v3.2.md) ｜ 调参地图 [cute-visual-gallery/TEMPLATE-GUIDE.md](cute-visual-gallery/TEMPLATE-GUIDE.md)
