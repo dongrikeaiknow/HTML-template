@@ -34,7 +34,7 @@ D:\HuaweiMoveData\Users\14485\Documents\deepseek-harness\default-workspace\_样�
 - **想调全局字体 / 圆角 / 留白**：先看 `base_css.py`，再看 `theme_data.py` 里该套的覆盖项。
 - **想改某页的文案、标题、卡片顺序**：去 `generator.py` 找 `PAGES["页面 key"]` 对应的那一段；图表数字与数据表也要同步改，保证保真。
 - **想新增一套主干或包**：先按 `STYLE-GUIDE-v3.2.md` 的 §2.15 三问过门槛；然后在 `theme_data.py` 增加一套 token，在 `generator.py` / `art.py` 里补结构或装饰。
-- **想改日志 / 版本记录**：页面档案里的日志在每页的 `<script id="cpk-meta">` 的 `changelog` 里；全样本册外壳的日志记录的是整册的版本事件（如本页 v1.8）。改完要重算 `file.sha256` 与 `page.sha256`（工作区里的 `verify_kit_integration.py` 会核对）。
+- **想改日志 / 版本记录**：页面档案里的日志在每页的 `<script id="cpk-meta">` 的 `changelog` 里；全样本册外壳的日志记录的是整册的版本事件（如本页 v1.8）。只改日志、版本号不用重算指纹；动了正文或档案块之外的内容，在仓库根目录运行 `python tools/fingerprint.py --write` 重算 `file.sha256` 与 `page.sha256`，再运行 `python tools/fingerprint.py` 核对（规则见 `RULES.md`）。
 
 ---
 

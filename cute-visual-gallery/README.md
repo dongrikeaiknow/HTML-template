@@ -241,7 +241,7 @@ GitHub 对超长 URL 不友好。反馈正文很长（预填 URL 超过 7000 字
 - `pageId` 每一页唯一，推荐格式 `cute:页面类型:页面名`（例如 `cute:sample:P3-sweet-menu`）。同一页以后更新版本不要换 `pageId`，这样旧草稿、本页反馈筛选都还能对上。
 - `summary` 是页面名片的正文；缺了会显示「这一页还没有写页面名片。」`sections` 用于「反馈位置」下拉框，写这一页真实的小节名（可以是字符串数组，也可以是 `{ id, name }` 对象数组）。
 - `changelog` 每个条目：`version`、`date`（YYYY-MM-DD，可空）、`title`（这一版叫什么）、`items`（字符串数组，一条改动一句话）。工具包按给定顺序显示（最新在前）。
-- `file.name` 与 `file.sha256` 是「文件身份」，用于把反馈和你的原始文件对上；`page.sha256` 是「页面片段身份」，可区分同名文件的不同内容。两个都填上，反馈定位最准。
+- `file.name` 与 `file.sha256` 是「文件身份」，用于把反馈和你的原始文件对上；`page.sha256` 是「页面片段身份」，可区分同名文件的不同内容。两个都填上，反馈定位最准；摘要边界与重算方法见仓库根目录的 `RULES.md`，写完页面后在仓库根目录运行 `python tools/fingerprint.py` 核对。
 - `kind` 可选 `stem`（主干样张）、`package`（衍生包样张）、`collection`（全样本册这类集合外壳）、`page`（独立页面，如云上观测站 / Minecraft / 冬日星图）。
 - `file.repo`（即 `用户名/仓库名`）只填**有 Issues 的专属仓库**；分享库 `dongrikeaiknow/dongrikeaiknow.github.io` 会被路由自动导回 `dongrikeaiknow/issues`，不用特意填。
 - 样式会自己读宿主页面的 CSS 变量（`--card` / `--paper` / `--panel` / `--text` / `--line` / `--pink` 等），也会按页面标记 `html[data-cpk-stem]`（进页面时由工具包从 `meta.stem` 写入）适配 A–F 的圆角与描边性格；工具包本身不写 `data-theme` / `prefers-color-scheme`，所以不会再和宿主的深色主题打架。

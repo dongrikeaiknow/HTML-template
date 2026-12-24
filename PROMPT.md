@@ -341,7 +341,7 @@
 - **v1.0 日志写什么**：就写这一版主要做了什么，1–3 句/条目即可（内容、风格、数据、交互里最值得记的）；不用为了显得有历史而编造更早版本。以后有真实改版再加 v1.1、v1.2。
 - **可以暂时不写吗**：草稿只留接入位，不用写；发布版的初版日志不能空，但可以很短。
 - **反馈必须有可达去处**：有专属仓库且启用 Issues → 去专属仓库；没有或属于分享库 `dongrikeaiknow/dongrikeaiknow.github.io` → 去 `dongrikeaiknow/issues`；任何目标都没有时只保留「复制反馈文案」，不要放死按钮。页面不自动提交，读者仍需在 GitHub 手动点 Create issue。
-- **字段与界面细节**见仓库根目录的 `PUBLISH-MODULE.md`（`cpk-meta` 字段、档案四块、反馈表单与路由）以及 `cute-visual-gallery/kit/cute-page-kit.js`。手边没有附件时，最小实现也要包含：页面底部的 `cpk-meta`（`pageId`、`version`、`changelog`、`file.sha256`、`feedback.repo / fallbackRepo`）、顶栏「反馈」按钮、右下「页面档案」四块（页面名片 / 文件指纹 / 改版日志 / 本页已有反馈）和上面的路由规则。其中 `file.sha256` 指页面核心（去掉页面档案块后的 HTML）的 SHA-256，`page.sha256` 是再去掉脚本与样式后的正文 SHA-256。
+- **字段与界面细节**见仓库根目录的 `PUBLISH-MODULE.md`（`cpk-meta` 字段、档案四块、反馈表单与路由）、`RULES.md`（指纹边界、重算时机与工具）以及 `cute-visual-gallery/kit/cute-page-kit.js`。手边没有附件时，最小实现也要包含：页面底部的 `cpk-meta`（`pageId`、`version`、`changelog`、`file.sha256`、`feedback.repo / fallbackRepo`）、顶栏「反馈」按钮、右下「页面档案」四块（页面名片 / 文件指纹 / 改版日志 / 本页已有反馈）和上面的路由规则。其中 `file.sha256` 指页面核心（去掉页面档案块后的 HTML）的 SHA-256，`page.sha256` 是再去掉脚本、样式与 HTML 注释后的正文 SHA-256。
 
 ---
 

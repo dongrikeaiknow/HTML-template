@@ -49,7 +49,7 @@
 
 - `kind` 可用 `stem`（主干样张）/ `package`（衍生包样张）/ `page`（普通页面）/ `collection`（合集外壳）；普通独立页面不要都写成「主干样张」。
 - `changelog` 按新到旧排列；每次真正的改版加一条，写清读者能看到的变化，不要写「优化体验」这类空话。
-- `file.sha256` 是页面核心（去掉页面档案块后的 HTML）的 SHA-256；`page.sha256` 是再去掉脚本与样式后的正文 SHA-256。构建后用脚本计算并写回，不要留占位符。
+- `file.sha256` 是页面核心（去掉页面档案块后的 HTML）的 SHA-256；`page.sha256` 是再去掉脚本、样式与 HTML 注释后的正文 SHA-256。构建后用脚本计算并写回，不要留占位符。精确边界、重算时机和工具用法见仓库根目录 `RULES.md`，可直接运行 `python tools/fingerprint.py --write` 写回、`python tools/fingerprint.py` 核对。
 - `pageId` 用稳定的小写命名空间 ID（如 `cute:sample:A-soft-cream`、`cute:repo:Winter-Star-Atlas`）；它是反馈检索的锚点，发布后不要随意改。
 
 ---
@@ -92,5 +92,5 @@
 1. 在页面 `<nav>` 里预留主题按钮 `#themeBtn` 与移动菜单容器（`#navLinks` 或 `#mobileMenu`）；页面锚点用 `#top / #overview / #data / #notes / #words` 这类稳定 id。
 2. 在 `</body>` 前放 `cpk-meta` JSON，再紧接内联工具包脚本（源码见 `cute-visual-gallery/kit/cute-page-kit.js`）。
 3. 用工具包自带逻辑生成顶栏「反馈」按钮与右下角「页面档案」；组件会读 `feedback.repo` 自动决定去专属仓库还是 `dongrikeaiknow/issues`。
-4. 构建产物的最终 SHA-256 写回 `file.sha256`；改版后在 `changelog` 最前面加一条新版本记录。
+4. 构建产物的最终 SHA-256 写回 `file.sha256` 与 `page.sha256`（运行 `python tools/fingerprint.py --write`，规则见 `RULES.md`）；改版后在 `changelog` 最前面加一条新版本记录。
 5. 检查：旧主题/新主题都能看；顶栏按钮在桌面与移动端位置正确；点击「打开 GitHub 新建 Issue」能预填标题和正文；分享库不被当成反馈仓库。
