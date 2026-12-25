@@ -703,8 +703,8 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hid
   "stemName": "全样本册（外壳）",
   "packages": [],
   "summary": "全样本册 · 十二份考研周报样张：A–F 六套主干与 P1–P6 六个衍生包，页面不再包含角色插画；右下角「页面档案」可看日志、复制引用、查看反馈。",
-  "version": "1.10",
-  "updated": "2026-12-24",
+  "version": "1.11",
+  "updated": "2026-12-25",
   "sections": [
     {
       "id": "stems",
@@ -724,6 +724,16 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hid
     }
   ],
   "changelog": [
+    {
+      "version": "1.11",
+      "date": "2026-12-25",
+      "title": "v1.11 主提示词内嵌文件指纹规则（PROMPT v4.2）",
+      "items": [
+        "PROMPT.md 升到 v4.2，在 §5.1 直接写明两枚 SHA-256：file.sha256（页面核心）与 page.sha256（只认正文）的计算输入与删除边界、64 位小写十六进制规范、改什么会变/不变、档案显示与复制要求、反馈正文必须带的定位信息。看完主提示词即可理解指纹，不必再另查辅助文档。",
+        "同步 README.md、PUBLISH-MODULE.md、cute-visual-gallery/README.md 与 TEMPLATE-GUIDE.md 到 v4.2 / v1.11；本画廊仅外壳 meta 与文档更新，12 个样张的正文、数据、图表、交互、配色与工具包均未变。",
+        "两枚指纹按新内嵌规则保持有效：13 个画廊页面（index + 12 单页）全部通过 tools/fingerprint.py 核对。"
+      ]
+    },
     {
       "version": "1.10",
       "date": "2026-12-24",

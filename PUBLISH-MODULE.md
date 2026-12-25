@@ -1,6 +1,6 @@
 # 发布版增强模块 · 页面档案 / 改版日志 / 反馈
 
-> 配合 `PROMPT.md` v4.1 使用。核心提示词只管「把页面做好看、好读」；这份是给**要发布、分享、长期维护的页面**加装的发布模块。
+> 配合 `PROMPT.md` v4.2 使用。核心提示词只管「把页面做好看、好读」；这份是给**要发布、分享、长期维护的页面**加装的发布模块。文件指纹的两枚 SHA-256 是什么、怎么算、何时会变，已直接写在 `PROMPT.md` §5.1。
 >
 > **一句话规则：草稿可以不做、只留接入位；发布版在 v1.0 就一次带齐，不要等 v1.1 再补日志和反馈。**
 
@@ -49,7 +49,7 @@
 
 - `kind` 可用 `stem`（主干样张）/ `package`（衍生包样张）/ `page`（普通页面）/ `collection`（合集外壳）；普通独立页面不要都写成「主干样张」。
 - `changelog` 按新到旧排列；每次真正的改版加一条，写清读者能看到的变化，不要写「优化体验」这类空话。
-- `file.sha256` 是页面核心（去掉页面档案块后的 HTML）的 SHA-256；`page.sha256` 是再去掉脚本、样式与 HTML 注释后的正文 SHA-256。构建后用脚本计算并写回，不要留占位符。精确边界、重算时机和工具用法见仓库根目录 `RULES.md`，可直接运行 `python tools/fingerprint.py --write` 写回、`python tools/fingerprint.py` 核对。
+- `file.sha256` 是页面核心（去掉页面档案块后的 HTML）的 SHA-256；`page.sha256` 是再去掉脚本、样式与 HTML 注释后的正文 SHA-256；定义与边界见 `PROMPT.md` §5.1。构建后用脚本计算并写回，不要留占位符。完整校验口径、重算时机和工具用法见仓库根目录 `RULES.md`，可直接运行 `python tools/fingerprint.py --write` 写回、`python tools/fingerprint.py` 核对。
 - `pageId` 用稳定的小写命名空间 ID（如 `cute:sample:A-soft-cream`、`cute:repo:Winter-Star-Atlas`）；它是反馈检索的锚点，发布后不要随意改。
 
 ---
