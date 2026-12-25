@@ -2,7 +2,7 @@
 
 ## 可爱风可视化 · 日志反馈版
 
-- **完整提示词（可直接整段复制）：[PROMPT.md](PROMPT.md)** — v4.2 合并版：核心只负责把页面做好；单 HTML 是默认交付而非铁律；日志 / 反馈是发布版才加的模块；文件指纹的两枚 SHA-256 是什么、怎么算、何时会变，直接写在 §5.1。
+- **完整提示词（可直接整段复制）：[PROMPT.md](PROMPT.md)** — v4.3 合并版：核心只负责把页面做好；全篇统一「不放角色插画」（含像素猫、ASCII 颜文字猫）；单 HTML 是默认交付而非铁律；日志 / 反馈是发布版才加的模块；文件指纹的两枚 SHA-256 是什么、怎么算、何时会变，直接写在 §5.1。
 - **发布版增强模块：[PUBLISH-MODULE.md](PUBLISH-MODULE.md)** — 什么时候加日志与反馈、v1.0 怎么写、`cpk-meta` 字段、反馈路由与档案四块；草稿可只留接入位，发布版 v1.0 就带齐。
 - **页面指纹与维护规则：[RULES.md](RULES.md)** — 两枚 SHA-256 的输入边界、何时要重算、日志与反馈必须带什么（摘要也已在 `PROMPT.md` §5.1 内嵌）；配套 `tools/fingerprint.py` 可核对或写回（只用 Python 标准库）。
 - 主页面：[cute-visual-gallery/index.html](cute-visual-gallery/index.html)

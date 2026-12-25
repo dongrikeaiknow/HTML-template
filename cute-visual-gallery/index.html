@@ -703,7 +703,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hid
   "stemName": "全样本册（外壳）",
   "packages": [],
   "summary": "全样本册 · 十二份考研周报样张：A–F 六套主干与 P1–P6 六个衍生包，页面不再包含角色插画；右下角「页面档案」可看日志、复制引用、查看反馈。",
-  "version": "1.11",
+  "version": "1.12",
   "updated": "2026-12-25",
   "sections": [
     {
@@ -724,6 +724,16 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hid
     }
   ],
   "changelog": [
+    {
+      "version": "1.12",
+      "date": "2026-12-25",
+      "title": "v1.12 主提示词统一角色口径（PROMPT v4.3）",
+      "items": [
+        "PROMPT.md 升到 v4.3：全篇统一「不放角色插画」——不放吉祥物、猫、娃娃、像素小动物或 ASCII 颜文字角色；D 的像素猫、E 的颜文字与颜文字猫描写移除，交付自检新增对应一项。",
+        "同步 README.md、PUBLISH-MODULE.md、cute-visual-gallery/README.md 与 TEMPLATE-GUIDE.md 到 v4.3 / v1.12；本画廊仅外壳 meta 与文档更新，12 个样张的正文、数据、图表、交互、配色与工具包均未变。",
+        "两枚指纹不受影响：改动只在页面档案块（cpk-meta）内，tools/fingerprint.py 核对保持通过。"
+      ]
+    },
     {
       "version": "1.11",
       "date": "2026-12-25",
